@@ -10,7 +10,7 @@
 -- By Detomiks
 --------------------------------------------------------------------------
 
-local IGNITION_KEYBOARD = Enum.KeyCode.G
+local IGNITION_KEYBOARD = Enum.KeyCode.I
 local IGNITION_CONTROLLER = Enum.KeyCode.ButtonL3
 
 local UserInputService = game:GetService("UserInputService")
@@ -20,8 +20,7 @@ local function onInput(input:InputObject, gameProcessedEvent:boolean)
 	if gameProcessedEvent then return end
 	if not (input.KeyCode == IGNITION_KEYBOARD or input.KeyCode == IGNITION_CONTROLLER) then return end
 	if script.Parent.Parent.IsOn.Value and not script.Parent.Parent.IsOn.Starting.Value then
-		if input.UserInputState == Enum.UserInputState.End then return end
-		script.Parent.Parent.IsOn.Value = false
+		return -- la llave solo arranca: apagarlo sin querer dejaba el auto mudo y clavado
 	else
 		script.Parent.Parent.IsOn.Starting.Value = input.UserInputState == Enum.UserInputState.Begin
 	end

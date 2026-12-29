@@ -406,7 +406,7 @@ local Tune = {}
 		ToggleABS				= Enum.KeyCode.Y					,
 		ToggleCS				= Enum.KeyCode.U					,
 		ToggleTransMode			= Enum.KeyCode.N					,
-		ToggleMouseDrive		= Enum.KeyCode.R					,
+		ToggleMouseDrive		= Enum.KeyCode.World93					,
 
 		--Primary Controls
 		Throttle				= Enum.KeyCode.Up					,
@@ -445,7 +445,7 @@ local Tune = {}
 		ContlrClutch			= Enum.KeyCode.ButtonX				,
 		ContlrPBrake			= Enum.KeyCode.ButtonB				,
 		ContlrToggleTMode		= Enum.KeyCode.DPadUp				,
-		ContlrToggleTCS			= Enum.KeyCode.DPadDown				,
+		ContlrToggleTCS			= Enum.KeyCode.World92				,
 		ContlrToggleABS			= Enum.KeyCode.World94			,
 		ContlrToggleCS			= Enum.KeyCode.World95				,
 	}
