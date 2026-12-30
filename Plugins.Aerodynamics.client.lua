@@ -93,6 +93,8 @@ local drForce = drPart:FindFirstChild("DownforceRForce") or Instance.new("Vector
 drForce.Name = "DownforceRForce"
 drForce.Attachment0 = drAttach
 drForce.RelativeTo = Enum.ActuatorRelativeTo.World
+-- VectorForce nace con 1000 de costado, y parado el bucle no lo corrige: el auto quedaba inclinado.
+dragForce.Force, dfForce.Force, drForce.Force = Vector3.zero, Vector3.zero, Vector3.zero
 
 wind:Play()
 body:Play()
