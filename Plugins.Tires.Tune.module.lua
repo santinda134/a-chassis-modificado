@@ -72,6 +72,11 @@ local auto = if gui then gui.Car.Value else script:FindFirstAncestor("A-Chassis 
 if auto then
 	Tune.FMaxFriction *= auto:GetAttribute("AgarreDel") or 1
 	Tune.RMaxFriction *= auto:GetAttribute("AgarreTras") or 1
+	-- Tierra: cada goma pierde distinto, y al volver al asfalto se limpia en un par de segundos.
+	local pierde = auto:GetAttribute("PierdeTierra") or 0.1
+	Tune.FDirtLoss, Tune.RDirtLoss = pierde, pierde
+	Tune.FDirtFadeRate, Tune.RDirtFadeRate = 0.01, 0.01
+	Tune.DirtBumps = auto:GetAttribute("Pozos") or 40
 end
 
 return Tune
