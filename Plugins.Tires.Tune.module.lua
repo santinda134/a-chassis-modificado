@@ -77,6 +77,8 @@ if auto then
 	Tune.FDirtLoss, Tune.RDirtLoss = pierde, pierde
 	Tune.FDirtFadeRate, Tune.RDirtFadeRate = 0.01, 0.01
 	Tune.DirtBumps = auto:GetAttribute("Pozos") or 40
+	-- De fábrica (20) la arena suelta clavaba cualquier auto a 12 km/h.
+	Tune.SandForce = 8 * pierde
 end
 
 return Tune
