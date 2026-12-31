@@ -752,9 +752,15 @@ local function Steering(dt: number)
 	if volante then sDecay = math.max(sDecay, 0.5) end
 	local rsDecay = (1-math.min(_Velocity.Magnitude/(Units.Velocity_mdivs/3.6)/(_Tune.RSteerDecay/(Units.Velocity_mdivs/3.6)),1-(_Tune.MinSteer/100)))
 
+	-- Motos: el giro lo decide la inclinación (Motos.client), en grados, a la derecha positivo.
+	local moto = game:GetService("Players").LocalPlayer:GetAttribute("GiroMoto")
 	-- Apply Steering
 	for wheel, data in Wheels do
 		if data.CanSteer == 0 then continue end
+		if moto and data.isFront then
+			data.Steer.CFrame = data.Base.CFrame * CFrame.Angles(0, -math.rad(moto), 0)
+			continue
+		end
 
 		local angle = 0
 		local rsteerVariableAngle = 1
