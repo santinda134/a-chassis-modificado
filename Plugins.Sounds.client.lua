@@ -26,6 +26,7 @@ local RunService = game:GetService("RunService")
 
 local _Tune = require(car["A-Chassis Tune"])
 local Units = require(car["A-Chassis Tune"].README.Units)
+local CORTE = car:GetAttribute("CorteSonido") or _Tune.Redline -- el corte puede cambiar con el auto andando
 local sounds = {}
 local vvl = 0
 local AverageRotSpeed = 0
@@ -222,8 +223,8 @@ local function RuntimeLoop(dt)
 			soundData.EQ.MidGain = eqGain(soundData.Sound, "MidGain", ThrottleValue.Value)
 			soundData.EQ.LowGain = eqGain(soundData.Sound, "LowGain", ThrottleValue.Value)
 			soundData.Distortion.Level = distGain(soundData.Sound, ThrottleValue.Value)
-			soundData.Sound.PlaybackSpeed = soundData.BasePlaybackSpeed + (soundData.RedlinePlaybackSpeed - soundData.BasePlaybackSpeed) * (rpm/_Tune.Redline)
-			soundData.Sound.Volume = IsOn * (soundData.BaseVolume + (soundData.ThrottleVolume*ThrottleValue.Value) + (soundData.RedlineVolume*(rpm/_Tune.Redline))) * math.clamp(1/soundData.TransitionStart*(rpm-soundData.RangeStart),0,1) * math.clamp(-1/soundData.TransitionEnd*(rpm-soundData.RangeEnd),0,1)
+			soundData.Sound.PlaybackSpeed = soundData.BasePlaybackSpeed + (soundData.RedlinePlaybackSpeed - soundData.BasePlaybackSpeed) * (rpm/CORTE)
+			soundData.Sound.Volume = IsOn * (soundData.BaseVolume + (soundData.ThrottleVolume*ThrottleValue.Value) + (soundData.RedlineVolume*(rpm/CORTE))) * math.clamp(1/soundData.TransitionStart*(rpm-soundData.RangeStart),0,1) * math.clamp(-1/soundData.TransitionEnd*(rpm-soundData.RangeEnd),0,1)
 
 		elseif soundData.type == "TRA" then
 			if soundData.Playing == false then
