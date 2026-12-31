@@ -451,11 +451,17 @@ local Tune = {}
 	}
 
 -- Piezas del jugador: el servidor las pone como atributos Tune_* antes de meter el auto en el mapa.
-for nombre, valor in script.Parent:GetAttributes() do
+-- Si después cambian (computadora, caja), entran con el auto andando.
+local function poner(nombre)
 	if nombre:sub(1, 5) == "Tune_" then
+		local valor = script.Parent:GetAttribute(nombre)
 		Tune[nombre:sub(6)] = if nombre == "Tune_Ratios" then game:GetService("HttpService"):JSONDecode(valor) else valor
+		Tune.PeakRPM = Tune.ShiftRPM
 	end
 end
-Tune.PeakRPM = Tune.ShiftRPM
+for nombre in script.Parent:GetAttributes() do
+	poner(nombre)
+end
+script.Parent.AttributeChanged:Connect(poner)
 
 return Tune
