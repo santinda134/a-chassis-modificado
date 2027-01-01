@@ -189,6 +189,7 @@ local materialSort = {
 	}
 
 }
+local GRAVEL_SOUND = "rbxassetid://9120381317" -- "Vehicle Gravel Tire On Rocks", Pro Sound Effects
 local materialID = {
 	road = 1,
 	dirt = 2,
@@ -246,6 +247,13 @@ for name, data in WheelData do
 					data.Smokes[effectType] = effect
 				elseif v:IsA("Sound") then
 					data.Sounds[effectType] = effect
+					if effectType == "dirt" then
+						local gravel = data.SmokePart:FindFirstChild("Local_Sound_gravel") or effect:Clone()
+						gravel.Name, gravel.SoundId, gravel.Parent = "Local_Sound_gravel", GRAVEL_SOUND, data.SmokePart
+						-- It is a pass-by: only the stretch next to the microphone is even enough to loop.
+						gravel.PlaybackRegionsEnabled, gravel.LoopRegion = true, NumberRange.new(4.5, 8)
+						data.Sounds.gravel = gravel
+					end
 				end
 			end
 		end
@@ -453,16 +461,20 @@ for name, data in WheelData do
 				-- Set sounds and smoke
 				local currentSound = data.CurrentSound
 				local currentSmoke = data.CurrentSmoke
-				if materialChanged then
+				local onGravel = effectMaterial == "dirt" and ray ~= nil and ray.Material == Enum.Material.Ground
+				local wantedSound = data.Sounds[if onGravel then "gravel" else effectMaterial]
+				if wantedSound ~= currentSound then
 					if currentSound then
 						currentSound.Playing = false
 					end
+					currentSound = wantedSound
+					data.CurrentSound = currentSound
+				end
+				if materialChanged then
 					if currentSmoke then
 						currentSmoke.Enabled = false
 					end
-					currentSound = data.Sounds[effectMaterial]
 					currentSmoke = data.Smokes[effectMaterial]
-					data.CurrentSound = currentSound
 					data.CurrentSmoke = currentSmoke
 				end
 
@@ -486,15 +498,16 @@ for name, data in WheelData do
 				if currentSound then
 					-- Sound
 					if not currentSound.Playing then
-						currentSound.TimePosition = Random.new():NextNumber() * currentSound.TimeLength --avoid overlapping sounds
+						currentSound.TimePosition = if onGravel then Random.new():NextNumber(4.5, 8) else Random.new():NextNumber() * currentSound.TimeLength --avoid overlapping sounds
 					end
 					currentSound.Playing = true
-					currentSound.Volume = smokeStress ^ 3 * 1.4
+					-- Off the road the four tires sound all the time: any louder and they bury the engine.
+					currentSound.Volume = smokeStress ^ 3 * (if effectMaterial == "road" then 1.4 else 0.45)
 					currentSound.PlaybackSpeed = 1.6 - 0.5 * smokeStress
-					if effectMaterial == "dirt" then
+					if onGravel then
 						-- Loose stones are heard just by rolling over them.
-						currentSound.Volume = math.max(currentSound.Volume, math.clamp(speed / 130, 0, 1) * 0.3)
-						currentSound.PlaybackSpeed = 0.75 + math.clamp(speed / 260, 0, 0.5)
+						currentSound.Volume = math.max(smokeStress ^ 3 * 0.9, math.clamp(speed / 130, 0, 1) * 0.6)
+						currentSound.PlaybackSpeed = 0.85 + math.clamp(speed / 400, 0, 0.4)
 					end
 					local tremolo = currentSound:GetAttribute("HasTremolo") and currentSound.TremoloSoundEffect
 					if tremolo then
