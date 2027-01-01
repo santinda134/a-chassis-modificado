@@ -988,7 +988,8 @@ local function Engine(dt: number)
 	end
 
 	-- Rev limiter/speed limiter
-	if _RPM >= _Tune.Redline then
+	-- In top gear the wheels are already held at the limit: cutting there only made the engine stutter at full speed.
+	if _RPM >= _Tune.Redline and _CGear < #_Tune.Ratios - 2 then
 		_RevLimiting = true
 		_CutUntil = os.clock() + _Tune.CutTime
 	elseif os.clock() >= _CutUntil then
